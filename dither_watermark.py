@@ -2,7 +2,7 @@ import os
 import numpy as np
 from PIL import Image
 
-INPUT_DIR = os.path.expanduser("~/Desktop/b")
+INPUT_DIR = input("Input folder (Desktop/b): ") or os.path.expanduser("~/Desktop/b")
 OUTPUT_DIR = os.path.join(INPUT_DIR, "dithered")
 NOISE_STRENGTH = 0.006
 NOISE_FLOOR = 0.5
