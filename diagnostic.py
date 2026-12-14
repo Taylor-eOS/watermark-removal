@@ -2,7 +2,7 @@ import os
 import numpy as np
 from PIL import Image
 
-INPUT_DIR = "input_files"
+INPUT_DIR = "images"
 OUTPUT_DIR = "output_files"
 DIFF_DIR = "diff"
 AMPLIFY = 40

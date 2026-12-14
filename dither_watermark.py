@@ -74,7 +74,7 @@ def process_image(path, output_dir):
         result = apply_correlated_noise(image, NOISE_STRENGTH)
         result = flatten_alpha(result)
         name = os.path.splitext(os.path.basename(path))[0]
-        output_path = os.path.join(output_dir, name + ".jpg")
+        output_path = os.path.join(output_dir, name + ".jpeg")
         result.save(output_path, format="JPEG", quality=JPEG_QUALITY, subsampling=0)
         print(f"Processed: {path} -> {output_path}")
     except Exception as error:
