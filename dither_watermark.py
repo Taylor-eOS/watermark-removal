@@ -2,9 +2,9 @@ import os
 import numpy as np
 from PIL import Image
 
-INPUT_DIR = input("Input folder (Desktop/b): ") or os.path.expanduser("~/Desktop/b")
-OUTPUT_DIR = os.path.join(INPUT_DIR, "dithered")
-NOISE_STRENGTH = 0.006
+PURPOSE = "Dither sub-pixel watermarks from all image files into a subfolder"
+DEFAULT_INPUT_DIR = os.path.expanduser("~/Desktop/b")
+NOISE_STRENGTH = 0.007
 NOISE_FLOOR = 0.5
 TEXTURE_BLUR_SIGMA = 3.0
 TEXTURE_SCALE = 8.0
@@ -81,15 +81,18 @@ def process_image(path, output_dir):
         print(f"Failed: {path} ({error})")
 
 def main():
-    os.makedirs(INPUT_DIR, exist_ok=True)
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    paths = gather_image_paths(INPUT_DIR)
+    input_dir = input("Input folder (Desktop/b): ") or DEFAULT_INPUT_DIR
+    output_dir = os.path.join(input_dir, "dithered")
+    os.makedirs(input_dir, exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
+    paths = gather_image_paths(input_dir)
     if not paths:
-        print(f"No images found in '{INPUT_DIR}'")
+        print(f"No images found in '{input_dir}'")
         return
     for path in paths:
-        process_image(path, OUTPUT_DIR)
-
+        process_image(path, output_dir)
+ 
 if __name__ == "__main__":
+    print(PURPOSE)
     main()
     print("Done")
